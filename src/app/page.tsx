@@ -1,103 +1,127 @@
-import Image from "next/image";
+import Link from 'next/link';
+import Image from 'next/image';
+import Container from '@/components/Container';
+import Button from '@/components/Button';
+import Reveal from '@/components/Reveal';
+import SectionDivider from '@/components/SectionDivider';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <section className="relative overflow-hidden">
+        <Container className="pt-16 pb-20 sm:pt-24 sm:pb-28">
+          <div className="grid items-center gap-10 md:grid-cols-2">
+            <Reveal className="max-w-3xl" direction="right" delayMs={100} durationMs={1100}>
+              <p className="text-sm tracking-wide uppercase text-ficus-green/80 mb-6">Tech Consultancy</p>
+              <h1 className="font-serif text-5xl sm:text-6xl leading-tight text-balance enter enter-up" style={{ ['--enter-delay' as any]: '180ms', ['--enter-duration' as any]: '1100ms' }}>
+              Rooted in ideas.
+              <br />
+              Built for growth.
+            </h1>
+              <p className="mt-6 text-lg/8 text-zinc-700 max-w-2xl enter enter-up" style={{ ['--enter-delay' as any]: '260ms', ['--enter-duration' as any]: '1100ms' }}>
+              Ficus helps ideas evolve into exceptional digital products through
+              strategy, design, and development.
+            </p>
+              <div className="mt-10 flex gap-4 enter enter-up" style={{ ['--enter-delay' as any]: '340ms', ['--enter-duration' as any]: '1100ms' }}>
+              <Button asChild>
+                <Link href="/contact">Let’s talk</Link>
+              </Button>
+              <Link
+                href="#services"
+                className="self-center text-ficus-green hover:underline"
+              >
+                Explore services
+              </Link>
+            </div>
+            </Reveal>
+            <Reveal className="relative hidden md:block" direction="left" delayMs={220} durationMs={1100}>
+              <Image
+                src="/Ficus-Leaf.svg"
+                alt="Ficus logo"
+                width={460}
+                height={560}
+                priority
+                className="ml-auto w-[320px] lg:w-[420px] xl:w-[460px] h-auto drop-shadow-[0_8px_40px_rgba(0,0,0,0.06)]"
+              />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <SectionDivider />
+
+      <section id="about">
+        <Container className="py-16 sm:py-24">
+          <div className="max-w-3xl mx-auto text-center">
+            <Reveal direction="up" delayMs={80} durationMs={1100}>
+              <h2 className="font-serif text-3xl sm:text-4xl">About</h2>
+            </Reveal>
+            <Reveal direction="up" delayMs={160} durationMs={1100}>
+              <p className="mt-6 text-lg/8 text-zinc-700">
+                We combine thoughtful strategy with scalable design and robust
+                engineering. Our approach is calm, collaborative, and grounded in
+                outcomes. Whether you’re validating a new idea or refining an
+                existing product, we help you move with clarity.
+              </p>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      <SectionDivider />
+
+      <section id="services">
+        <Container className="py-16 sm:py-24">
+          <div className="max-w-6xl mx-auto text-center">
+            <Reveal direction="up" delayMs={80} durationMs={1100}>
+              <h2 className="font-serif text-3xl sm:text-4xl">Services</h2>
+            </Reveal>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 justify-items-stretch">
+            {[
+              { title: 'Strategy', lines: ['Product vision', 'Roadmapping'] },
+              { title: 'Design', lines: ['UX/UI', 'Prototyping'] },
+              { title: 'Development', lines: ['Web apps', 'APIs'] },
+              { title: 'Fractional CTO', lines: ['Architecture', 'Hiring'] },
+            ].map((card) => (
+              <Reveal
+                key={card.title}
+                direction="up"
+                delayMs={120}
+                className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-card transition-transform duration-300 hover:-translate-y-1"
+              >
+                <div className="text-xl font-serif">{card.title}</div>
+                <ul className="mt-4 space-y-1 text-zinc-600">
+                  {card.lines.map((l) => (
+                    <li key={l} className="flex items-center gap-2">
+                      <span className="h-px w-4 bg-ficus-green/50" />
+                      <span>{l}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <SectionDivider />
+
+      <section>
+        <Container className="py-16 sm:py-24">
+          <div className="max-w-2xl mx-auto text-center">
+            <h3 className="font-serif text-2xl sm:text-3xl">Have an idea taking root?</h3>
+            <p className="mt-3 text-zinc-700">Let’s shape it together.</p>
+            <div className="mt-6">
+              <Button asChild>
+                <Link href="/contact">Start a conversation</Link>
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
+
+

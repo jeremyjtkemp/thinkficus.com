@@ -1,26 +1,71 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ring: 101 144 85;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+::selection {
+  background: #66905522;
+}
+
+.prose :where(h1,h2,h3,h4) {
+  @apply font-serif text-ficus-ink;
+}
+
+/* Section dividers are handled via the SectionDivider component */
+
+/* Subtle float animation for decorative elements */
+@keyframes ficus-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.ficus-float {
+  animation: ficus-float 8s ease-in-out infinite;
+}
+
+/* Entrance animations */
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-left {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-right {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.enter {
+  opacity: 0;
+  animation-duration: var(--enter-duration, 1000ms);
+  animation-timing-function: cubic-bezier(0.2, 0.65, 0.2, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+.enter-up { animation-name: enter-up; }
+.enter-down { animation-name: enter-down; }
+.enter-left { animation-name: enter-left; }
+.enter-right { animation-name: enter-right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .enter-up, .enter-down, .enter-left, .enter-right {
+    opacity: 1;
+    animation: none;
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+
